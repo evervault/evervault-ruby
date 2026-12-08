@@ -41,6 +41,29 @@ RSpec.describe 'Running functions' do
     Evervault.api_key = ENV['EVERVAULT_API_KEY']
   end
 
+  # Idle test Functions go inactive and return function-not-ready until they wake up.
+  before :all do
+    Evervault.app_id = ENV['EVERVAULT_APP_UUID']
+    Evervault.api_key = ENV['EVERVAULT_API_KEY']
+    [ENV['EVERVAULT_FUNCTION_NAME'], ENV['EVERVAULT_INITIALIZATION_ERROR_FUNCTION_NAME']].each do |name|
+      wait_until_function_ready(name)
+    end
+  end
+
+  def wait_until_function_ready(name, timeout: 180, interval: 5)
+    deadline = Time.now + timeout
+    begin
+      Evervault.run(name, {})
+    rescue Evervault::Errors::FunctionNotReadyError
+      raise if Time.now > deadline
+
+      sleep interval
+      retry
+    rescue Evervault::Errors::FunctionRuntimeError
+      nil
+    end
+  end
+
   it 'should run a function' do
     function_run_result = Evervault.run(function_name, payload)
     expect(function_run_result['result']).to eq(expected_response)
