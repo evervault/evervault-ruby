@@ -2,7 +2,7 @@
 
 require_relative 'spec_helper'
 
-curves = %w[secp256k1 prime256v1].freeze
+curves = %w[secp256k1 prime256v1 secp384r1].freeze
 
 RSpec.describe 'Encryption' do
   curves.each do |curve|
