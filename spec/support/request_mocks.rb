@@ -53,10 +53,12 @@ module RequestMocks
   end
 
   PUBLIC_KEY = 'Ax1NYOSqswFgsRoLFTac7eOvRu7h3GuLmUPKlHpOqsFA'
+  P384_PUBLIC_KEY = 'A1UlEMrbZPvMrbr84nZ+moxO3Q3Bx6t11hlq/HsDf6taGvP3H2cKyvRUVUhUu6I2kQ=='
 
   def mock_cages_keys
     stub_request(:get,
                  'https://api.evervault.com/cages/key').to_return_json(body: { "ecdhKey": PUBLIC_KEY,
-                                                                               "ecdhP256Key": PUBLIC_KEY })
+                                                                               "ecdhP256Key": PUBLIC_KEY,
+                                                                               "ecdhP384Key": P384_PUBLIC_KEY })
   end
 end

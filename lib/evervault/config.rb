@@ -11,7 +11,7 @@ module Evervault
       @relay_url = 'https://relay.evervault.com:8443'
       @ca_host = 'https://ca.evervault.com'
       @request_timeout = 30
-      @curve = 'prime256v1'
+      @curve = 'secp384r1'
     end
   end
 end
